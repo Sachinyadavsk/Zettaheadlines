@@ -22,7 +22,13 @@ const sections = [
   { title: 'Infographics', icon: 'analytics-outline', route: 'Infographics' },
   { title: 'Markets', icon: 'trending-up-outline', route: 'Markets' },
   { title: 'Technology', icon: 'hardware-chip-outline', route: 'Technology' },
-  { title: 'Opinions and Edits', icon: 'newspaper-outline', route: 'Opinions' },
+  { title: 'Humour', icon: 'happy-outline', route: 'Humour' },
+  { title: 'Astrology', icon: 'moon-outline', route: 'Astrology' },
+  { title: 'Shorts', icon: 'play-circle-outline', route: 'Shorts' },
+  { title: 'Lifestyle', icon: 'heart-outline', route: 'Lifestyle' },
+  { title: 'Science', icon: 'flask-outline', route: 'Science' },
+  { title: 'Education', icon: 'school-outline', route: 'Education' },
+  { title: 'Games', icon: 'game-controller-outline', route: 'Games' },
 ];
 
 const sectionstwo = [
@@ -31,10 +37,10 @@ const sectionstwo = [
 ];
 
 const sectionsthree = [
-  { title: 'Fashion & Beauty Awards', route: 'Epaper' },
-  { title: 'Major League Baseball', route: 'Bookmarks' },
-  { title: 'Young Ink', route: 'Bookmarks' },
-  { title: 'GN Awards', route: 'Bookmarks' },
+  { title: 'Fashion & Beauty Awards', route: 'Fashion' },
+  { title: 'Major League Baseball', route: 'Baseball' },
+  { title: 'Young Ink', route: 'Young' },
+  { title: 'GN Awards', route: 'Awards' },
 ];
 
 
@@ -54,7 +60,6 @@ const CustomDrawerContent = ({ navigation }) => {
 
         {/* Login Card */}
         <View style={styles.loginCard}>
-
           <TouchableOpacity
             style={styles.loginHeader}
             onPress={() => navigateTo('Login')}
@@ -62,7 +67,6 @@ const CustomDrawerContent = ({ navigation }) => {
             <View style={styles.avatar}>
               <Ionicons name="person" size={42} color="#dc8b7b" />
             </View>
-
             <Text style={styles.loginHeading}>
               Sign in to save your reading
             </Text>
@@ -75,7 +79,6 @@ const CustomDrawerContent = ({ navigation }) => {
             <Text style={styles.signInText}>Sign In</Text>
             <Ionicons name="arrow-forward" size={23} color="#fff" />
           </TouchableOpacity>
-
         </View>
 
         {/* Sections 1 */}
@@ -86,21 +89,19 @@ const CustomDrawerContent = ({ navigation }) => {
               key={index}
               style={styles.menuItem}
               activeOpacity={0.7}
-              onPress={() => navigateTo(item.route)}
+              onPress={() => {
+                navigation.navigate('Category', {
+                  category: item.route,
+                });
+                navigation.closeDrawer();
+              }}
             >
-              <Ionicons
-                name={item.icon}
-                size={20}
-                color="#222"
-              />
-
-              <Text style={styles.menuText}>
-                {item.title}
-              </Text>
+              <Ionicons name={item.icon} size={20} color="#222" />
+              <Text style={styles.menuText}>{item.title}</Text>
             </TouchableOpacity>
           ))}
-
         </View>
+
         {/* Sections 2 */}
         <View style={styles.sectionsCardtwo}>
           <Text style={styles.sectionHeading}>Your Shortcuts</Text>
@@ -109,13 +110,17 @@ const CustomDrawerContent = ({ navigation }) => {
               key={index}
               style={styles.menuItem}
               activeOpacity={0.7}
-              onPress={() => navigateTo(item.route)}
+              onPress={() => {
+                navigation.navigate('Shortcuts', {
+                  category: item.route,
+                });
+                navigation.closeDrawer();
+              }}
             >
               <Ionicons name={item.icon} size={25} color="#222" />
               <Text style={styles.menuText}>{item.title}</Text>
             </TouchableOpacity>
           ))}
-
         </View>
 
         {/* Sections 3 */}
@@ -126,7 +131,12 @@ const CustomDrawerContent = ({ navigation }) => {
               key={index}
               style={styles.menuItem}
               activeOpacity={0.7}
-              onPress={() => navigateTo(item.route)}
+              onPress={() => {
+                navigation.navigate('Featured', {
+                  category: item.route,
+                });
+                navigation.closeDrawer();
+              }}
             >
               <Text style={styles.menuText}>{item.title}</Text>
             </TouchableOpacity>
@@ -137,7 +147,6 @@ const CustomDrawerContent = ({ navigation }) => {
 
       {/* Fixed Bottom Toolbar */}
       <View style={styles.bottomBar}>
-
         <TouchableOpacity
           style={styles.contactButton}
           onPress={() => navigateTo('Contact')}
@@ -145,21 +154,18 @@ const CustomDrawerContent = ({ navigation }) => {
           <Text style={styles.contactText}>Talk to us</Text>
           <Ionicons name="mail-outline" size={23} color="#111" />
         </TouchableOpacity>
-
         <TouchableOpacity
           style={styles.circleButton}
           onPress={() => navigateTo('Search')}
         >
           <Ionicons name="search-outline" size={25} color="#111" />
         </TouchableOpacity>
-
         <TouchableOpacity
           style={styles.circleButton}
           onPress={() => navigateTo('Settings')}
         >
           <Ionicons name="settings-outline" size={25} color="#111" />
         </TouchableOpacity>
-
       </View>
 
     </View>

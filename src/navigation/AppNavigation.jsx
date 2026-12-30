@@ -27,6 +27,9 @@ import Ionicons from '@react-native-vector-icons/ionicons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StyleSheet } from 'react-native';
 import BackHeader from '../components/BackHeader';
+import CategoryScreen from '../screens/categories/CategoryScreen';
+import ShortcutsScreen from '../screens/ShortcutsScreen';
+import FeaturedScreen from '../screens/FeaturedScreen';
 
 // Create Navigators
 const Stack = createNativeStackNavigator();
@@ -190,7 +193,10 @@ const AppNavigation = () => {
       {/* News Details */}
       <Stack.Screen name="ArticleDetails" component={ArticleDetailsScreen} />
       <Stack.Screen name="Notifications" component={NotificationsScreen} />
-
+      <Stack.Screen name="Category" component={CategoryScreen} options={{ headerShown: false }} />
+      <Stack.Screen name="Shortcuts" component={ShortcutsScreen} options={{ headerShown: false }} />
+      <Stack.Screen name="Featured" component={FeaturedScreen} options={{ headerShown: false }} />
+      
     </Stack.Navigator>
   );
 };
