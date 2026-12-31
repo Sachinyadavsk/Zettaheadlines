@@ -13,22 +13,22 @@ import { DrawerContentScrollView } from '@react-navigation/drawer';
 import Ionicons from '@react-native-vector-icons/ionicons';
 
 const sections = [
-  { title: 'India', icon: 'flag-outline', route: 'India' },
-  { title: 'World', icon: 'globe-outline', route: 'World' },
-  { title: 'Sports', icon: 'football-outline', route: 'Sports' },
-  { title: 'Entertainment', icon: 'film-outline', route: 'Entertainment' },
-  { title: 'Business', icon: 'cash-outline', route: 'Business' },
-  { title: 'City / Delhi', icon: 'location-outline', route: 'City' },
-  { title: 'Infographics', icon: 'analytics-outline', route: 'Infographics' },
-  { title: 'Markets', icon: 'trending-up-outline', route: 'Markets' },
-  { title: 'Technology', icon: 'hardware-chip-outline', route: 'Technology' },
-  { title: 'Humour', icon: 'happy-outline', route: 'Humour' },
-  { title: 'Astrology', icon: 'moon-outline', route: 'Astrology' },
-  { title: 'Shorts', icon: 'play-circle-outline', route: 'Shorts' },
-  { title: 'Lifestyle', icon: 'heart-outline', route: 'Lifestyle' },
-  { title: 'Science', icon: 'flask-outline', route: 'Science' },
-  { title: 'Education', icon: 'school-outline', route: 'Education' },
-  { title: 'Games', icon: 'game-controller-outline', route: 'Games' },
+  { id: '1', title: 'India', icon: 'flag-outline', route: 'India' },
+  { id: '9', title: 'World', icon: 'globe-outline', route: 'World' },
+  { id: '1', title: 'Sports', icon: 'football-outline', route: 'Sports' },
+  { id: '8', title: 'Entertainment', icon: 'film-outline', route: 'Entertainment' },
+  { id: '2', title: 'Business', icon: 'cash-outline', route: 'Business' },
+  { id: '7', title: 'Technology', icon: 'hardware-chip-outline', route: 'Technology' },
+  { id: '20', title: 'Astrology', icon: 'moon-outline', route: 'Astrology' },
+  { id: '19', title: 'Political', icon: 'play-circle-outline', route: 'Political' },
+  { id: '3', title: 'Lifestyle', icon: 'heart-outline', route: 'Lifestyle' },
+  { id: '21', title: 'Education', icon: 'school-outline', route: 'Education' },
+  { id: '1', title: 'Infographics', icon: 'analytics-outline', route: 'Infographics' },
+  { id: '1', title: 'Science', icon: 'flask-outline', route: 'Science' },
+  { id: '1', title: 'Markets', icon: 'trending-up-outline', route: 'Markets' },
+  { id: '1', title: 'Games', icon: 'game-controller-outline', route: 'Games' },
+  { id: '1', title: 'Humour', icon: 'happy-outline', route: 'Humour' },
+
 ];
 
 const sectionstwo = [
@@ -91,6 +91,7 @@ const CustomDrawerContent = ({ navigation }) => {
               activeOpacity={0.7}
               onPress={() => {
                 navigation.navigate('Category', {
+                  categoryId: item.id,
                   category: item.route,
                 });
                 navigation.closeDrawer();

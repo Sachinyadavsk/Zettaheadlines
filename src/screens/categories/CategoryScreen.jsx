@@ -1,73 +1,154 @@
-import { FlatList, StatusBar, StyleSheet, Text, View } from 'react-native';
-import React from 'react';
-import BackArrow from '../../components/BackArrow';
+import React, { useCallback, useEffect, useState } from 'react';
+import {
+    View,
+    Text,
+    FlatList,
+    Pressable,
+    StyleSheet,
+    StatusBar,
+} from 'react-native';
 
-const CategoryScreen = ({ route }) => {
-    const { category } = route.params || {};
-    const articles = [
-        {
-            id: '1',
-            title: `${category} - Latest News`,
-        },
-        {
-            id: '2',
-            title: `${category} - Trending Updates`,
-        },
-        {
-            id: '3',
-            title: `${category} - Popular Stories`,
-        },
-    ];
+import { api } from '../../api/client';
+import LoadingView from '../../components/LoadingView';
+import BackArrow from '../../components/BackArrow';
+import GridListsLayout from '../../components/GridListsLayout';
+
+const CategoryScreen = ({ route, navigation }) => {
+    const { category, categoryId } = route.params || {};
+    const [posts, setPosts] = useState([]);
+    const [page, setPage] = useState(1);
+    const [totalPages, setTotalPages] = useState(1);
+    const [loading, setLoading] = useState(true);
+    const [loadingMore, setLoadingMore] = useState(false);
+    const [error, setError] = useState('');
+
+    const loadPosts = useCallback(async (nextPage = 1) => {
+        if (nextPage === 1) setLoading(true);
+        else setLoadingMore(true);
+        setError('');
+
+        try {
+            const params = {
+                page: String(nextPage),
+                limit: '10',
+            };
+
+            if (categoryId != null) {
+                params.category_id = String(categoryId);
+            }
+
+            const result = await api.postsPage(params);
+            const items = Array.isArray(result.data) ? result.data : [];
+            setPosts(old => nextPage === 1 ? items : [...old, ...items]);
+            setPage(nextPage);
+            setTotalPages(Number(result.meta?.total_pages || 1));
+        } catch (e) {
+            setError(e.message);
+        } finally {
+            setLoading(false);
+            setLoadingMore(false);
+        }
+    }, [categoryId]);
+
+    useEffect(() => {
+        loadPosts(1);
+    }, [loadPosts]);
+
+    const openArticle = post => {
+        if (!post?.slug) return;
+
+        navigation.navigate('Article', {
+            slug: post.slug,
+            title: post.title,
+        });
+    };
+
+    if (loading) return <LoadingView />;
+
     return (
-        <View style={styles.container}>
+        <View style={styles.screen}>
             <BackArrow title={category} />
             <StatusBar
                 barStyle="dark-content"
                 backgroundColor="#324977"
             />
-            <View style={styles.content}>
-                <Text style={styles.heading}>{category}</Text>
+           
+            {error ? (
+                <View style={styles.message}>
+                    <Text style={styles.error}>{error}</Text>
+                    <Pressable onPress={() => loadPosts(1)}>
+                        <Text style={styles.retry}>Retry</Text>
+                    </Pressable>
+                </View>
+            ) : (
                 <FlatList
-                    data={articles}
-                    keyExtractor={(item) => item.id}
+                    data={posts}
+                    keyExtractor={item => String(item.id)}
                     renderItem={({ item }) => (
-                        <View style={styles.card}>
-                            <Text style={styles.articleTitle}>
-                                {item.title}
-                            </Text>
-                        </View>
+                       
+                        <GridListsLayout groupItem={item} />
                     )}
+                    ListEmptyComponent={
+                        <Text style={styles.empty}>No news found in this category.</Text>
+                    }
+                    ListFooterComponent={
+                        page < totalPages ? (
+                            <Pressable
+                                disabled={loadingMore}
+                                style={styles.moreButton}
+                                onPress={() => loadPosts(page + 1)}
+                            >
+                                <Text style={styles.moreText}>
+                                    {loadingMore ? 'Loading...' : 'Load More'}
+                                </Text>
+                            </Pressable>
+                        ) : null
+                    }
                 />
-            </View>
+            )}
         </View>
-    )
+    );
 }
 
 export default CategoryScreen
 
 const styles = StyleSheet.create({
-    container: {
+    screen: {
         flex: 1,
+        backgroundColor: '#F7F7F9',
     },
-    content: {
-        backgroundColor: '#fff',
-        padding: 15,
+    message: {
+        padding: 20,
+        alignItems: 'center',
     },
-    heading: {
-        fontSize: 22,
-        fontWeight: 'bold',
-        color: '#951313',
-        marginBottom: 15,
+    error: {
+        color: '#B42318',
+        textAlign: 'center',
     },
-    card: {
-        padding: 15,
-        marginBottom: 12,
-        backgroundColor: '#f5f5f5',
+    retry: {
+        marginTop: 10,
+        color: '#D92332',
+        fontWeight: '700',
+    },
+    empty: {
+        padding: 24,
+        textAlign: 'center',
+        color: '#777777',
+    },
+
+    moreButton: {
+        marginTop: 8,
+        marginBottom: 54,
+        padding: 14,
         borderRadius: 10,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: '#D92332',
+        minHeight: 48,
     },
-    articleTitle: {
-        fontSize: 16,
-        fontWeight: '600',
-        color: '#222',
+    moreText: {
+        color: '#FFFFFF',
+        fontSize: 15,
+        fontWeight: '700',
     },
-})
+});

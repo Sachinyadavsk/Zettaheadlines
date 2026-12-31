@@ -146,14 +146,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 15,
     paddingTop: 35,
-    backgroundColor: '#f8eded',
+    backgroundColor: '#FFFFFF',
   },
 
   iconButton: {
     width: 42,
     height: 42,
     borderRadius: 12,
-    backgroundColor: '#EAF6F1',
+    backgroundColor: '#FFFFFF',
     alignItems: 'center',
     justifyContent: 'center',
   },

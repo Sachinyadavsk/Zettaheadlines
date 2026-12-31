@@ -30,6 +30,7 @@ import BackHeader from '../components/BackHeader';
 import CategoryScreen from '../screens/categories/CategoryScreen';
 import ShortcutsScreen from '../screens/ShortcutsScreen';
 import FeaturedScreen from '../screens/FeaturedScreen';
+import ArticleScreen from '../screens/ArticleScreen';
 
 // Create Navigators
 const Stack = createNativeStackNavigator();
@@ -71,7 +72,7 @@ const BottomTabNavigation = () => {
           paddingBottom: Math.max(insets.bottom, 8),
           backgroundColor: '#FFFFFF',
           borderTopWidth: StyleSheet.hairlineWidth,
-          borderTopColor: '#E5E7EB',
+          borderTopColor: '#FFFFFF',
           elevation: Platform.OS === 'android' ? 8 : 0,
         },
 
@@ -142,7 +143,7 @@ const DrawerNavigation = () => {
         drawerType: 'front',
         drawerStyle: {
           width: '78%',
-          backgroundColor: '#ffebe2',
+          backgroundColor: '#FFFFFF',
         },
         overlayColor: 'rgba(0,0,0,0.6)',
         swipeEnabled: true,
@@ -196,7 +197,9 @@ const AppNavigation = () => {
       <Stack.Screen name="Category" component={CategoryScreen} options={{ headerShown: false }} />
       <Stack.Screen name="Shortcuts" component={ShortcutsScreen} options={{ headerShown: false }} />
       <Stack.Screen name="Featured" component={FeaturedScreen} options={{ headerShown: false }} />
-      
+      <Stack.Screen name="Article" component={ArticleScreen} options={{ headerShown: false }} />
+
+
     </Stack.Navigator>
   );
 };

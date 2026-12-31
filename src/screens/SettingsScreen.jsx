@@ -1,15 +1,14 @@
-import React from 'react';
-import { View, Text } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native'
+import React from 'react'
 
 const SettingsScreen = () => {
-  return (
-    <View>
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-        <Text>Settings Screen</Text>
-      </View>
-    </View>
+    return (
+        <View>
+            <Text>SettingsScreen</Text>
+        </View>
+    )
+}
 
-  );
-};
+export default SettingsScreen
 
-export default SettingsScreen;
+const styles = StyleSheet.create({})
